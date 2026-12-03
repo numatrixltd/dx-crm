@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-10",
+  "cutoff": "2021-11-10",
+  "age_cutoff": "2026-10-26",
+  "metrics": {
+    "eligible": 356714,
+    "reviews": 10046,
+    "waiting": 0,
+    "customers": 407205,
+    "lines": 502660,
+    "conversions": 0,
+    "conversion_value": 0,
+    "due": 0,
+    "touches": 0
+  },
+  "validation": "26 workflow tests passed on SQLite; PostgreSQL/Docker deployment remains for DX IT",
+  "source_scope": "Historical snapshot, retail through 26 Oct 2026 and DXNE through 24 Oct 2026. No live ERP.",
+  "cohort_eligible_counts": {
+    "R01": 178352,
+    "R02": 1230,
+    "R03": 87681,
+    "R04": 52489,
+    "R05": 3017,
+    "R06": 56435,
+    "R07": 161,
+    "R08": 614
+  },
+  "audit_update": {
+    "date": "2026-12-02",
+    "workflow_tests": 26,
+    "database_tested": "SQLite",
+    "deployment_limits": "PostgreSQL, ERP integration and live messaging require DX environment validation; historical counts above are a 10 Nov snapshot."
+  },
+  "import_release": {
+    "date": "2026-12-02",
+    "features": [
+      "Manual contact entry",
+      "CSV/XLSX mapping and validation",
+      "Manager duplicate review and fill-missing updates",
+      "Repeat-import receipts",
+      "Staff-attributed history",
+      "Manager contact register"
+    ],
+    "browser_checks": "Synthetic manual, CSV, XLSX and duplicate-review flows passed",
+    "erp_connected": false,
+    "messaging_connected": false,
+    "historical_counts": "Original 10 Nov 2026 snapshot; not a new live import"
+  }
+}

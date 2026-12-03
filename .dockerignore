@@ -1,0 +1,9 @@
+.env
+.env.*
+imports/
+*.sqlite*
+*.gz
+__pycache__/
+preview/
+tests/
+.git/

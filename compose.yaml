@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dxcrm
+      POSTGRES_DB: dxcrm
+      POSTGRES_PASSWORD: ${DX_DB_PASSWORD:?Set DX_DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dxcrm -d dxcrm"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+  crm:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DX_DATABASE_URL: postgresql://dxcrm:${DX_DB_PASSWORD}@db:5432/dxcrm
+      DX_ORIGIN: ${DX_ORIGIN:?Set the exact CRM HTTPS origin in .env}
+      DX_WHATSAPP_NUMBER: ${DX_WHATSAPP_NUMBER:-}
+    ports:
+      - "127.0.0.1:${DX_LOCAL_PORT:-8765}:8765"
+    volumes:
+      - ./imports:/imports:ro
+    networks: [backend]
+volumes:
+  pgdata:
+networks:
+  backend:
